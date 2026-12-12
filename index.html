@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impresa Labianca Marrone</title>
+<meta name="claude:search" content="Sito vetrina a scorrimento per un'impresa edile di ristrutturazioni chiavi in mano. Le sezioni compaiono in dissolvenza mentre si scorre, in stile pagina prodotto Apple, con toni caldi di pietra e legno. Include servizi, foto prima/dopo da confrontare, metodo di lavoro e contatti telefono e WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Caldo materico: sabbia, pietra di Bitonto, noce, accento ocra, logo blu e verde */
+:root{color-scheme:light dark;--bg:light-dark(#efe7db,#1b1612);--ink:light-dark(#2b221c,#f1e8dc);--soft:light-dark(#6d5e51,#bcae9e);--stone:light-dark(#e2d5c3,#2a221c);--wal:#3a2a20;--wal2:#2a1e17;--ocra:#c27a35;--accT:light-dark(#a8622a,#e0a565);--line:light-dark(#d4c5b1,#3d3128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,6vw,64px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ocra);outline-offset:3px}
+.fade{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.fade.in{opacity:1;transform:none}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,box-shadow .4s}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;font-size:16px;line-height:1.1}
+.logo img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;transition:filter .4s}
+nav:not(.solid) .logo{color:#f4ead9}nav:not(.solid) .logo small{color:#e0cfb8!important}nav:not(.solid) ul a{color:#e6d6c0}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500}
+nav ul a:hover{color:var(--ink)}
+nav .btn{background:var(--ocra);color:#fff;min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><img src="img/logo-mark.png" alt="Logo Labianca Marrone"><span>Labianca Marrone<br><small style="font-weight:500;color:var(--soft)">Ristrutturazioni</small></span></a>
+  <ul><li><a href="#chi">Chi siamo</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#prima-dopo">Prima e dopo</a></li><li><a href="#metodo">Come lavoriamo</a></li></ul>
+  <a class="btn" href="#contatti">Contattaci</a>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:var(--wal2);color:#f4ead9}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:50% 60%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,13,.45),rgba(26,18,13,.1) 35%,rgba(26,18,13,.88))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(48px,10vh,110px);width:100%}
+.hero h1{font-size:clamp(46px,9vw,112px);max-width:11ch}
+.hero p{font-size:clamp(18px,2.2vw,22px);margin-top:20px;max-width:38ch;color:#e6d6c0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .cta a:first-child{background:#f4ead9;color:var(--wal2)}
+.hero .cta a:last-child{background:transparent;color:#f4ead9;box-shadow:inset 0 0 0 1.5px #f4ead9aa}
+.scrollhint{position:absolute;z-index:2;left:50%;bottom:18px;width:2px;height:40px;background:linear-gradient(#f4ead9,transparent);animation:sh 2s infinite}
+@keyframes sh{0%{transform:translateY(-10px);opacity:0}50%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+</style>
+<header class="hero" id="top">
+  <img class="art" id="heroArt" src="img/bagno2-insieme.jpg" alt="Bagno ristrutturato con rivestimento effetto marmo e parquet">
+  <div class="wrap">
+    <h1 class="fade">Ristrutturazioni chiavi in mano.</h1>
+    <p class="fade">Impresa Labianca Marrone Francesco. Una famiglia di costruttori a Bitonto, dal primo sopralluogo alla consegna delle chiavi.</p>
+    <div class="cta fade"><a class="btn" href="#contatti">Richiedi un sopralluogo</a><a class="btn" href="#prima-dopo">Guarda i lavori</a></div>
+  </div>
+  <span class="scrollhint" aria-hidden="true"></span>
+</header>
+
+<style>
+.reveal{height:260vh;position:relative}
+.reveal .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.reveal p{font-size:clamp(30px,5.4vw,68px);font-weight:800;line-height:1.12;letter-spacing:-.02em;max-width:18ch}
+.reveal span{opacity:.15;transition:opacity .25s}
+.reveal span.on{opacity:1}
+.reveal span.acc.on{color:var(--accT)}
+</style>
+<section class="reveal" id="manifesto" aria-label="La nostra idea">
+  <div class="stick"><div class="wrap"><p id="words">Un solo interlocutore per tutto il cantiere. Noi pensiamo a muratori, impianti e finiture. Voi ricevete le chiavi.</p></div></div>
+</section>
+
+<style>
+#chi{padding:clamp(80px,14vh,160px) 0}
+#chi .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
+#chi .lead{font-size:clamp(19px,2vw,22px);color:var(--soft);margin-top:22px;max-width:44ch}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.team figure{margin:0}
+.team .ph{aspect-ratio:3/4;border-radius:18px;background:var(--stone);display:grid;place-items:end center;overflow:hidden}
+.team figcaption{margin-top:10px;font-weight:700;font-size:15px}
+.team figcaption small{display:block;font-weight:400;color:var(--soft)}
+.team figure:nth-child(2){transform:translateY(32px)}
+@media(max-width:820px){#chi .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="chi">
+  <div class="wrap grid">
+    <div>
+      <h2 class="fade">Un'impresa di famiglia.</h2>
+      <p class="lead fade">Francesco, Nicola e Gianfranco lavorano insieme su ogni cantiere. Chi vi fa il preventivo è lo stesso che segue i lavori ogni giorno.</p>
+    </div>
+    <div class="team fade" id="team"></div>
+  </div>
+  <div class="wrap"><p class="note" style="margin-top:48px">Ritratti provvisori: verranno sostituiti con le foto vere.</p></div>
+</section>
+
+<style>
+#servizi{background:var(--wal);color:#f1e5d3;padding:clamp(80px,14vh,160px) 0 40px}
+#servizi .intro{max-width:20ch}
+.svc{position:sticky;top:90px;margin-top:40px;border-radius:28px;background:var(--wal2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden;min-height:62vh;box-shadow:0 -20px 50px rgba(0,0,0,.25)}
+.svc:nth-of-type(odd){background:#4a3628}
+.svc .txt{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.svc h3{font-size:clamp(28px,4vw,46px)}
+.svc p{color:#d8c6af;max-width:40ch}
+.svc ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(241,229,211,.1)}
+.svc svg,.svc img{width:100%;height:100%;display:block;min-height:260px;object-fit:cover}
+.svcs{padding-bottom:20vh}
+@media(max-width:820px){.svc{grid-template-columns:minmax(0,1fr);top:76px}.svc svg,.svc img{order:-1;height:260px}}
+</style>
+<section id="servizi">
+  <div class="wrap">
+    <h2 class="intro fade">Cosa facciamo.</h2>
+    <div class="svcs" id="svcs"></div>
+  </div>
+</section>
+
+<style>
+#prima-dopo{padding:clamp(80px,14vh,160px) 0}
+#prima-dopo .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+#prima-dopo .side p.lead{color:var(--soft);font-size:19px;margin-top:18px;max-width:40ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ocra);color:#fff;border-color:var(--ocra)}
+#baTitle{font-size:clamp(22px,2.6vw,30px);margin-top:28px}
+#baTxt{color:var(--soft);margin-top:8px}
+#baHow{margin-top:14px;font-size:14px;font-weight:600;color:var(--accT)}
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;max-height:82vh;width:100%;max-width:560px;justify-self:center;background:#111;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px rgba(40,25,15,.25)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .bgblur{display:none;filter:blur(22px) brightness(.65);transform:scale(1.25)}
+.ba.flip .bgblur{display:block}
+.ba.flip .before{object-fit:contain}
+.ba.flip .after{clip-path:none;opacity:0;transition:opacity .8s ease}
+.ba.flip.showA .after{opacity:1}
+.ba.flip input,.ba.flip .bar,.ba.flip .knob,.ba.flip .tag{display:none}
+.ba .seg{display:none;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,14,10,.72);border-radius:999px;padding:4px;gap:4px;z-index:3}
+.ba.flip .seg{display:flex}
+.ba .seg button{min-height:42px;padding:0 20px;border-radius:999px;border:0;background:none;color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer}
+.ba .seg button[aria-pressed=true]{background:#fff;color:#2b221c}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--p,50%);width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:#2b221c;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
+.ba .tag{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(20,14,10,.7);color:#fff;font-size:14px;font-weight:700;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media(max-width:820px){#prima-dopo .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prima-dopo">
+  <div class="wrap grid">
+    <div class="side">
+      <h2 class="fade">Prima. Dopo.</h2>
+      <p class="lead fade">Alcuni dei nostri lavori. Trascinate sulla foto per vedere com'era e com'è diventato.</p>
+      <div class="tabs fade" role="tablist" id="tabs"></div>
+      <h3 id="baTitle"></h3>
+      <p id="baTxt"></p>
+      <p id="baHow"></p>
+    </div>
+    <div class="ba fade" id="ba">
+      <img class="bgblur" id="imgBg" alt="" aria-hidden="true">
+      <img class="before" id="imgB" alt="">
+      <img class="after" id="imgA" alt="">
+      <span class="tag" style="left:16px">Prima</span><span class="tag" style="right:16px">Dopo</span>
+      <span class="bar"></span><span class="knob" aria-hidden="true">‹ ›</span>
+      <div class="seg" id="seg"><button id="segB" aria-pressed="true">Prima</button><button id="segA" aria-pressed="false">Dopo</button></div>
+      <input type="range" id="baR" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo">
+    </div>
+  </div>
+</section>
+
+<style>
+#metodo{background:var(--stone);padding:clamp(80px,14vh,160px) 0}
+.steps{position:relative;margin-top:56px;display:grid;gap:clamp(40px,8vh,90px);padding-left:56px}
+.steps::before,.steps .fill{content:"";position:absolute;left:19px;top:8px;width:3px;background:var(--line);bottom:8px}
+.steps .fill{background:var(--ocra);bottom:auto;height:0}
+.step{position:relative}
+.step b{position:absolute;left:-56px;top:0;width:41px;height:41px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:grid;place-items:center;font-size:15px;transition:.4s}
+.step.in b{background:var(--ocra);border-color:var(--ocra);color:#fff}
+.step h3{font-size:clamp(24px,3vw,34px)}
+.step p{color:var(--soft);margin-top:8px;max-width:52ch}
+</style>
+<section id="metodo">
+  <div class="wrap">
+    <h2 class="fade">Come lavoriamo.</h2>
+    <div class="steps" id="steps"><span class="fill" id="fill"></span></div>
+  </div>
+</section>
+
+<style>
+#contatti{background:var(--wal2);color:#f1e5d3;padding:clamp(90px,16vh,180px) 0 40px;text-align:center}
+#contatti h2{font-size:clamp(40px,8vw,96px);max-width:14ch;margin:0 auto}
+#contatti .sub{color:#cdbba3;margin:22px auto 0;max-width:40ch;font-size:19px}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:48px auto 0}
+.ct a{display:flex;flex-direction:column;gap:6px;padding:28px;border-radius:24px;text-decoration:none;color:inherit;text-align:left;background:#3a2a20;transition:transform .3s}
+.ct a:hover{transform:translateY(-4px)}
+.ct a.wa{background:var(--ocra);color:#fff}
+.ct strong{font-size:24px}
+.ct span{opacity:.85}
+footer{margin-top:90px;padding-top:28px;border-top:1px solid #4a3a2e;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#a8957e;text-align:left}
+@media(max-width:600px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contatti">
+  <div class="wrap">
+    <h2 class="fade">Parliamo del vostro progetto.</h2>
+    <p class="sub fade">Sopralluogo e preventivo a Bitonto e dintorni. Scriveteci o chiamateci.</p>
+    <div class="ct fade">
+      <a class="wa" href="https://wa.me/390000000000"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><strong>WhatsApp</strong><span>Numero da inserire</span></a>
+      <a href="tel:+390000000000"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><strong>Chiama</strong><span>Numero da inserire</span></a>
+    </div>
+    <footer>
+      <span>Impresa Labianca Marrone Francesco · Bitonto (BA)</span>
+      <span>P.IVA da inserire · Indirizzo da inserire</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* --- Squadra (provvisoria) --- */
+const team=[["Francesco Labianca Marrone","Titolare"],["Nicola Labianca Marrone","Geometra"],["Gianfranco Labianca Marrone",""]];
+const person=(h,c)=>`<svg viewBox="0 0 120 160" width="100%"><circle cx="60" cy="58" r="26" fill="${c}"/><path d="M14 160c0-34 20-58 46-58s46 24 46 58z" fill="${c}"/><rect x="18" y="${h}" width="84" height="10" rx="5" fill="#c27a35" opacity=".0"/></svg>`;
+$('#team').innerHTML=team.map((t,i)=>`<figure><div class="ph">${person(0,['#8a6a4e','#a07f60','#6e5340'][i])}</div><figcaption>${t[0]}${t[1]?`<small>${t[1]}</small>`:""}</figcaption></figure>`).join('');
+
+/* --- Scene SVG (illustrazioni provvisorie) --- */
+const scene={
+ androne(after){
+  const wall=after?'#d9c3a3':'#8f8a80',floor=after?'#efe4d2':'#6f6a63';
+  return `<rect width="800" height="500" fill="${wall}"/>
+  ${after?'<rect width="800" height="300" fill="#e3cfb0"/><g stroke="#c8ad88" stroke-width="2">'+[60,120,180,240].map(y=>`<path d="M0 ${y}h800"/>`).join('')+'</g>':
+  '<g fill="#6d685f" opacity=".6"><path d="M120 40c30 60-10 90 20 150l-6 2c-28-60 10-90-20-150z"/><path d="M650 90c-20 40 15 70-5 120l-6-2c20-50-15-80 5-120z"/><ellipse cx="560" cy="250" rx="90" ry="40"/><ellipse cx="200" cy="300" rx="70" ry="30"/></g>'}
+  <path d="M300 380V170a100 100 0 0 1 200 0v210z" fill="${after?'#3a2a20':'#4a4640'}"/>
+  ${after?'<path d="M320 380V180a80 80 0 0 1 160 0v200z" fill="#7a5638"/><path d="M400 110v270" stroke="#5a3e28" stroke-width="4"/><circle cx="388" cy="290" r="5" fill="#d9b070"/><circle cx="412" cy="290" r="5" fill="#d9b070"/>':
+  '<path d="M320 380V180a80 80 0 0 1 160 0v200z" fill="#5d574f"/><path d="M330 200h140M330 260h140M330 320h140" stroke="#47423b" stroke-width="3"/>'}
+  <rect y="380" width="800" height="120" fill="${floor}"/>
+  ${after?'<g stroke="#d6c4a8" stroke-width="2"><path d="M0 420h800M0 465h800"/>'+[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*100} 380l${(i-4)*-30} 120"/>`).join('')+'</g><path d="M300 380h200l60 120H240z" fill="#fff" opacity=".18"/>':
+  '<g stroke="#5a554e" stroke-width="3"><path d="M90 410l40 20 30-10M500 440l60 15M650 400l-40 30"/></g>'}
+  ${after?[140,660].map(x=>`<rect x="${x-8}" y="200" width="16" height="50" rx="5" fill="#ffe2b0"/><circle cx="${x}" cy="210" r="70" fill="#ffd9a0" opacity=".25"/>`).join(''):
+  '<path d="M400 0v40" stroke="#333" stroke-width="2"/><circle cx="400" cy="48" r="10" fill="#d6d0a0"/><rect x="600" y="230" width="70" height="40" fill="#7d786f" stroke="#5a554e" stroke-width="3"/>'}
+  ${after?'<rect x="560" y="300" width="110" height="80" rx="6" fill="#4a3628"/><g fill="#c9a27a">'+[0,1,2].map(i=>`<rect x="${572+i*34}" y="312" width="26" height="56" rx="3"/>`).join('')+'</g>':''}`;
+ },
+ negozio(after){
+  return `<rect width="800" height="500" fill="${after?'#2f241c':'#7b7670'}"/>
+  <rect x="80" y="60" width="640" height="70" fill="${after?'#c27a35':'#5f5a54'}"/>
+  ${after?'<text x="400" y="107" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#fff">BOTTEGA</text>':'<g fill="#4c4843"><rect x="120" y="78" width="90" height="34"/><rect x="560" y="82" width="120" height="28"/></g>'}
+  <rect x="80" y="150" width="640" height="290" fill="${after?'#f3dfbd':'#4f4b46'}"/>
+  ${after?'<rect x="80" y="150" width="640" height="290" fill="#ffd9a0" opacity=".35"/><g fill="#8a6a4e">'+[0,1,2].map(i=>`<rect x="${120+i*80}" y="${210+i*0}" width="60" height="150" rx="4"/>`).join('')+'</g><rect x="440" y="300" width="220" height="70" rx="6" fill="#3a2a20"/><g fill="#c27a35">'+[0,1,2,3].map(i=>`<circle cx="${470+i*50}" cy="250" r="14"/>`).join('')+'</g><path d="M400 150v290" stroke="#2f241c" stroke-width="10"/>':
+  '<g stroke="#3d3a36" stroke-width="6"><path d="M80 150l640 290M720 150L80 440"/></g><rect x="80" y="150" width="640" height="290" fill="none" stroke="#3d3a36" stroke-width="12"/><text x="400" y="300" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="28" fill="#9a958d">AFFITTASI</text>'}
+  <rect y="440" width="800" height="60" fill="${after?'#b99877':'#5a5650'}"/>`;
+ },
+ muro(after){
+  return `<rect width="800" height="500" fill="${after?'#eadcc8':'#a39c92'}"/>
+  ${after?'<rect x="0" y="0" width="800" height="380" fill="#efe3d1"/><rect x="250" y="40" width="300" height="300" fill="#f7ecdc"/><rect x="250" y="40" width="300" height="300" fill="none" stroke="#d6c4a8" stroke-width="3"/><rect x="560" y="200" width="200" height="110" rx="8" fill="#7a5638"/><rect x="40" y="250" width="150" height="130" rx="10" fill="#8a6a4e"/><circle cx="400" cy="70" r="80" fill="#ffd9a0" opacity=".3"/>':
+  '<rect x="370" y="0" width="60" height="380" fill="#8b847a"/><g fill="#9a9389" stroke="#7a736a" stroke-width="2">'+[...Array(14)].map((_,i)=>`<rect x="370" y="${i*28}" width="60" height="26"/>`).join('')+'</g><rect x="120" y="120" width="160" height="200" fill="#6b655c"/><rect x="520" y="120" width="160" height="200" fill="#6b655c"/>'}
+  <rect y="380" width="800" height="120" fill="${after?'#c7a57f':'#6f6a63'}"/>
+  ${after?'<g stroke="#b08d66" stroke-width="2">'+[...Array(9)].map((_,i)=>`<path d="M${i*100} 380v120"/>`).join('')+'</g>':''}`;
+ }
+};
+
+/* --- Servizi --- */
+const svcs=[
+ ["Bagni chiavi in mano","Dalla demolizione alle finiture: impianti, rivestimenti, sanitari sospesi, box doccia e mobili su misura.",["Da vasca a doccia","Rivestimenti","Impianti"],"img:img/bagno1-dopo.jpg"],
+ ["Androni condominiali","Rifacimento completo degli ingressi di condominio: pavimenti, rivestimenti, luci e portoni. Un biglietto da visita per tutto il palazzo.",["Pavimenti e scale","Rivestimenti","Illuminazione"],'androne'],
+ ["Attività commerciali","Ristrutturazione di negozi e locali, organizzata per farvi riaprire il prima possibile.",["Negozi","Uffici","Locali"],'negozio'],
+ ["Interni e murature","Lavori dentro casa, compreso il ridimensionamento delle murature per ridisegnare gli spazi.",["Abbattimento e nuove pareti","Bagni e cucine","Finiture"],'muro']
+];
+$('#svcs').innerHTML=svcs.map(s=>`<article class="svc"><div class="txt"><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>${s[3].startsWith('img:')?`<img src="${s[3].slice(4)}" alt="${s[0]}" loading="lazy">`:`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene[s[3]](true)}</svg>`}</article>`).join('');
+
+/* --- Prima/Dopo --- */
+const cases=[
+ {t:"Da vasca a doccia",d:"Via la vasca e le vecchie piastrelle: al loro posto doccia in cristallo, pavimento effetto legno, sanitari sospesi e mobile lavabo nuovo.",b:"img/bagno1-prima.jpg",a:"img/bagno1-dopo.jpg",m:"slide",pb:"50% 50%"},
+ {t:"Zona lavabi",d:"Top e pareti effetto marmo, doppio lavabo da appoggio e una fascia di mosaico a contrasto.",b:"img/lavabi-prima.jpg",a:"img/lavabi-dopo.jpg",m:"slide",pb:"50% 55%"},
+ {t:"Zona sanitari",d:"Al posto della vasca idromassaggio, una pedana effetto marmo con sanitari sospesi e doccia in cristallo.",b:"img/sanitari-prima.jpg",a:"img/sanitari-dopo.jpg",m:"slide",pb:"12% 50%"}
+];
+const tabs=$('#tabs'),ba=$('#ba'),r=$('#baR'),iB=$('#imgB'),iA=$('#imgA');
+let mode='slide',auto=null;
+const apply=v=>ba.style.setProperty('--p',v+'%');
+const flip=on=>{ba.classList.toggle('showA',on);$('#segB').setAttribute('aria-pressed',!on);$('#segA').setAttribute('aria-pressed',on)};
+const stopAuto=()=>{clearInterval(auto);auto=null};
+const show=i=>{const c=cases[i];mode=c.m;stopAuto();ba.classList.toggle('flip',mode==='flip');
+ iB.src=c.b;iA.src=c.a;$('#imgBg').src=c.b;iB.style.objectPosition=c.pb;iB.alt=c.t+', prima';iA.alt=c.t+', dopo';
+ $('#baTitle').textContent=c.t;$('#baTxt').textContent=c.d;
+ $('#baHow').textContent=mode==='flip'?'Tocca Prima e Dopo per confrontare':'Trascina il cursore a destra e sinistra';
+ r.value=50;apply(50);flip(false);
+ if(mode==='flip'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let on=false;auto=setInterval(()=>{on=!on;flip(on)},2600)}
+ tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));};
+$('#segB').addEventListener('click',()=>{stopAuto();flip(false)});
+$('#segA').addEventListener('click',()=>{stopAuto();flip(true)});
+tabs.innerHTML=cases.map((c,i)=>`<button role="tab" id="tab${i}">${c.t}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(3))});
+r.addEventListener('input',()=>apply(r.value));
+show(0);
+
+/* --- Metodo --- */
+const steps=[["Sopralluogo","Veniamo a vedere gli spazi, ascoltiamo cosa volete ottenere e prendiamo le misure."],["Preventivo chiaro","Vi spieghiamo lavori, tempi e costi voce per voce, senza sorprese."],["Cantiere","Coordiniamo noi tutte le lavorazioni. Avete un solo riferimento per ogni domanda."],["Consegna delle chiavi","Puliamo, controlliamo ogni dettaglio insieme a voi e vi consegniamo gli spazi pronti."]];
+$('#steps').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<div class="step fade"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(''));
+
+/* --- Parole che si accendono --- */
+const wp=$('#words'),acc=['chiavi.','Noi'];
+wp.innerHTML=wp.textContent.split(' ').map(w=>`<span class="${acc.includes(w)?'acc':''}">${w} </span>`).join('');
+const spans=[...wp.querySelectorAll('span')];
+
+/* --- Dissolvenze --- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+requestAnimationFrame(()=>document.querySelectorAll('.hero .fade').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),150+i*220)));
+
+/* --- Scorrimento --- */
+const nav=$('#nav'),art=$('#heroArt'),man=$('#manifesto'),st=$('#steps'),fill=$('#fill');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tick=false;
+const onScroll=()=>{tick=false;const y=scrollY,h=innerHeight;
+ nav.classList.toggle('solid',y>h*.6);
+ if(!still&&y<h*1.2)art.style.transform=`scale(${1+y/h*.25}) translateY(${y*.15}px)`;
+ const m=man.getBoundingClientRect(),p=Math.min(1,Math.max(0,-m.top/(m.height-h)*1.15));
+ const n=Math.round(p*spans.length);spans.forEach((s,i)=>s.classList.toggle('on',i<n||still));
+ const s=st.getBoundingClientRect(),q=Math.min(1,Math.max(0,(h*.6-s.top)/s.height));
+ fill.style.height=(q*100)+'%';
+};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+}
+</script>
+</body>
+</html>

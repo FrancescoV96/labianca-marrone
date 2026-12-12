@@ -42,8 +42,8 @@ nav .btn{background:var(--ocra);color:#fff;min-height:40px;padding:0 16px;font-s
 </style>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top"><img src="img/logo-mark.png" alt="Logo Labianca Marrone"><span>Labianca Marrone<br><small style="font-weight:500;color:var(--soft)">Ristrutturazioni</small></span></a>
-  <ul><li><a href="#chi">Chi siamo</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#prima-dopo">Prima e dopo</a></li><li><a href="#metodo">Come lavoriamo</a></li></ul>
-  <a class="btn" href="#contatti">Contattaci</a>
+  <ul><li><a href="#chi">Chi siamo</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#prima-dopo">Prima e dopo</a></li><li><a href="#metodo">Come lavoriamo</a></li><li><a href="#preventivo">Preventivo</a></li></ul>
+  <a class="btn" href="#preventivo">Preventivo</a>
 </div></nav>
 
 <style>
@@ -64,7 +64,7 @@ nav .btn{background:var(--ocra);color:#fff;min-height:40px;padding:0 16px;font-s
   <div class="wrap">
     <h1 class="fade">Ristrutturazioni chiavi in mano.</h1>
     <p class="fade">Impresa Labianca Marrone Francesco. Una famiglia di costruttori a Bitonto, dal primo sopralluogo alla consegna delle chiavi.</p>
-    <div class="cta fade"><a class="btn" href="#contatti">Richiedi un sopralluogo</a><a class="btn" href="#prima-dopo">Guarda i lavori</a></div>
+    <div class="cta fade"><a class="btn" href="#preventivo">Richiedi un preventivo</a><a class="btn" href="#prima-dopo">Guarda i lavori</a></div>
   </div>
   <span class="scrollhint" aria-hidden="true"></span>
 </header>
@@ -195,6 +195,67 @@ nav .btn{background:var(--ocra);color:#fff;min-height:40px;padding:0 16px;font-s
 </section>
 
 <style>
+#preventivo{padding:clamp(80px,14vh,160px) 0}
+#preventivo .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:start}
+#preventivo .lead{color:var(--soft);font-size:19px;margin-top:18px;max-width:36ch}
+#preventivo .perks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+#preventivo .perks li{display:flex;gap:12px;align-items:center;font-weight:600}
+#preventivo .perks li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--ocra);transform:rotate(45deg)}
+.pv{background:light-dark(#fffaf3,#251e19);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 60px rgba(40,25,15,.12);display:grid;gap:26px}
+.pv fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.pv legend,.pv label>span{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.pv label{display:grid;gap:8px}
+.pv label>span{margin:0}
+.pv small{color:var(--soft);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;font-weight:600;font-size:15px;transition:.2s}
+.chips input:checked+label{background:var(--ocra);border-color:var(--ocra);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--ocra);outline-offset:2px}
+.pv input[type=text],.pv input[type=tel],.pv textarea{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px}
+.pv textarea{min-height:110px;resize:vertical}
+.pv input:focus,.pv textarea:focus{outline:none;border-color:var(--ocra);box-shadow:0 0 0 3px color-mix(in srgb,var(--ocra) 25%,transparent)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.consent{display:flex!important;grid-template-columns:none;gap:12px!important;align-items:flex-start;font-size:14px;color:var(--soft)}
+.consent span{font-weight:400!important;font-size:14px!important}
+.consent input{width:22px;height:22px;flex:none;accent-color:var(--ocra);margin-top:1px}
+.pv .send{justify-content:center;background:#2e8b57;color:#fff;font-size:17px;min-height:56px;width:100%}
+.pv .send svg{flex:none}
+.pv .err{color:#c0392b;font-size:14px;font-weight:600;min-height:1em;margin:-12px 0 0}
+.msg{display:none;background:var(--stone);border-radius:20px;padding:20px}
+.msg.on{display:block}
+.msg pre{white-space:pre-wrap;font:15px/1.5 Archivo,sans-serif;margin:12px 0 0;background:light-dark(#dcf8c6,#1f3a2a);color:var(--ink);border-radius:14px 14px 4px 14px;padding:14px}
+@media(max-width:820px){#preventivo .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="preventivo">
+  <div class="wrap grid">
+    <div>
+      <h2 class="fade">Richiedi un preventivo.</h2>
+      <p class="lead fade">Raccontateci cosa avete in mente. Bastano trenta secondi: la richiesta arriva direttamente su WhatsApp e vi ricontattiamo noi.</p>
+      <ul class="perks fade"><li>Sopralluogo a Bitonto e dintorni</li><li>Preventivo chiaro, voce per voce</li><li>Potete allegare foto nella chat</li></ul>
+    </div>
+    <form class="pv fade" id="pv" novalidate>
+      <fieldset><legend>Che lavoro vi serve?</legend><div class="chips" id="cTipo"></div></fieldset>
+      <fieldset><legend>Quando vorreste iniziare?</legend><div class="chips" id="cQuando"></div></fieldset>
+      <div class="row2">
+        <label><span>Nome e cognome</span><input type="text" id="fNome" autocomplete="name" required></label>
+        <label><span>Telefono</span><input type="tel" id="fTel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <div class="row2">
+        <label><span>Comune</span><input type="text" id="fComune" value="Bitonto"></label>
+        <label><span>Metri quadri <small>(se li sapete)</small></span><input type="text" id="fMq" inputmode="numeric" placeholder="Es. 8"></label>
+      </div>
+      <label><span>Descrivete il lavoro <small>(facoltativo)</small></span><textarea id="fDesc" placeholder="Es. vorrei sostituire la vasca con una doccia e rifare i rivestimenti"></textarea></label>
+      <label class="consent"><input type="checkbox" id="fOk"><span>Acconsento al trattamento dei miei dati per essere ricontattato, secondo l'informativa privacy.</span></label>
+      <p class="err" id="pvErr" role="alert"></p>
+      <button class="btn send" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Invia richiesta su WhatsApp</button>
+      <div class="msg" id="pvMsg" aria-live="polite"><strong id="pvHead">Ecco il messaggio pronto da inviare</strong><pre id="pvTxt"></pre><p class="note" id="pvNote" style="margin-top:10px"></p></div>
+    </form>
+  </div>
+</section>
+
+<style>
 #contatti{background:var(--wal2);color:#f1e5d3;padding:clamp(90px,16vh,180px) 0 40px;text-align:center}
 #contatti h2{font-size:clamp(40px,8vw,96px);max-width:14ch;margin:0 auto}
 #contatti .sub{color:#cdbba3;margin:22px auto 0;max-width:40ch;font-size:19px}
@@ -222,9 +283,20 @@ footer{margin-top:90px;padding-top:28px;border-top:1px solid #4a3a2e;display:fle
   </div>
 </section>
 
+<style>
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s}
+.fab:hover{transform:scale(1.08)}
+.fab:focus-visible{outline:3px solid var(--ocra);outline-offset:3px}
+</style>
+<a class="fab" id="fab" href="#preventivo" aria-label="Scrivici su WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
 <script>
 {
 const $=s=>document.querySelector(s);
+/* Numero WhatsApp dell'impresa: solo cifre con prefisso, es. 393331234567. Vuoto = non ancora inserito */
+const WA='';
+const waLink=t=>`https://wa.me/${WA}${t?`?text=${encodeURIComponent(t)}`:''}`;
+if(WA){$('#fab').href=waLink('Buongiorno, vorrei informazioni su un lavoro di ristrutturazione.');$('#fab').target='_blank';$('#fab').rel='noopener';document.querySelectorAll('a[href^="https://wa.me/390000000000"]').forEach(a=>a.href=waLink(''))}
 
 /* --- Squadra (provvisoria) --- */
 const team=[["Francesco Labianca Marrone","Titolare"],["Nicola Labianca Marrone","Geometra"],["Gianfranco Labianca Marrone",""]];
@@ -308,6 +380,28 @@ $('#steps').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<div class="step fa
 const wp=$('#words'),acc=['chiavi.','Noi'];
 wp.innerHTML=wp.textContent.split(' ').map(w=>`<span class="${acc.includes(w)?'acc':''}">${w} </span>`).join('');
 const spans=[...wp.querySelectorAll('span')];
+
+
+/* --- Modulo preventivo --- */
+const tipi=["Bagno","Cucina","Appartamento intero","Androne condominiale","Locale commerciale","Altro"];
+const quando=["Prima possibile","Entro 3 mesi","Sto valutando"];
+const chips=(id,arr,name,multi)=>{$(id).innerHTML=arr.map((t,i)=>`<input type="${multi?'checkbox':'radio'}" name="${name}" id="${name}${i}" value="${t}"><label for="${name}${i}">${t}</label>`).join('')};
+chips('#cTipo',tipi,'tipo',true);chips('#cQuando',quando,'quando',false);
+$('#pv').addEventListener('submit',e=>{e.preventDefault();
+ const sel=[...document.querySelectorAll('input[name=tipo]:checked')].map(x=>x.value);
+ const q=document.querySelector('input[name=quando]:checked');
+ const n=$('#fNome').value.trim(),t=$('#fTel').value.trim(),err=$('#pvErr');
+ if(!sel.length){err.textContent='Scegliete almeno un tipo di lavoro.';return}
+ if(!n||!t){err.textContent='Inserite nome e telefono, così vi possiamo richiamare.';return}
+ if(!$('#fOk').checked){err.textContent='Serve il consenso per poter essere ricontattati.';return}
+ err.textContent='';
+ const mq=$('#fMq').value.trim(),d=$('#fDesc').value.trim();
+ const txt=`Buongiorno, vorrei un preventivo.\n\nLavoro: ${sel.join(', ')}\nQuando: ${q?q.value:'—'}\nComune: ${$('#fComune').value.trim()||'—'}${mq?`\nMetri quadri: ${mq}`:''}${d?`\n\n${d}`:''}\n\n${n} · ${t}`;
+ $('#pvTxt').textContent=txt;
+ if(WA){$('#pvHead').textContent='Si sta aprendo WhatsApp con questo messaggio';$('#pvNote').textContent='Se WhatsApp non si apre, scriveteci al numero indicato nei contatti.';window.open(waLink(txt),'_blank')||(location.href=waLink(txt))}
+ else{$('#pvHead').textContent='Ecco il messaggio pronto da inviare';$('#pvNote').textContent='Il collegamento a WhatsApp sarà attivo a breve.'}
+ $('#pvMsg').classList.add('on');$('#pvMsg').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
 
 /* --- Dissolvenze --- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
